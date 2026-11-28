@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Tienda de Ollas</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 40px; background: #f4f4f4; }
+        .tarjeta { background: white; padding: 25px; border-radius: 12px; display: inline-block; box-shadow: 0 4px 10px rgba(0,0,0,0.1); width: 290px; }
+        img { width: 100%; border-radius: 8px; }
+        input { width: 92%; padding: 9px; margin: 6px 0; border: 1px solid #ccc; border-radius: 6px; }
+        button { background: #28a745; color: white; border: none; padding: 12px; font-size: 16px; border-radius: 6px; cursor: pointer; margin-top: 10px; width: 98%; }
+        button:hover { background: #218838; }
+    </style>
+</head>
+<body>
+
+    <div class="tarjeta">
+        <img src="https://unsplash.com" alt="Olla Exprés">
+        <h2>Olla Exprés Clásica (6L)</h2>
+        <p><strong>Precio: $850.00 MXN</strong></p>
+
+        <input type="text" id="nombre" placeholder="Tu nombre completo" required>
+        <input type="tel" id="telefono" placeholder="Tu teléfono" required>
+        <input type="text" id="ciudad" placeholder="Ciudad / Dirección de envío" required>
+
+        <button onclick="comprarOlla()">Comprar ahora</button>
+        <p id="mensaje" style="color: green; font-weight: bold;"></p>
+    </div>
+
+    <script>
+        function comprarOlla() {
+            const datos = {
+                nombre: document.getElementById('nombre').value.trim(),
+                telefono: document.getElementById('telefono').value.trim(),
+                ciudad: document.getElementById('ciudad').value.trim()
+            };
+
+            if (!datos.nombre || !datos.telefono || !datos.ciudad) {
+                alert("Llena los 3 campos para completar la compra.");
+                return;
+            }
+
+            fetch('https://1hr.life', {
+              method: 'POST',
+              body: JSON.stringify(datos) 
+            })
+
+            .then(res => res.text())
+            .then(texto => {
+                document.getElementById('mensaje').innerText = texto;
+                document.getElementById('nombre').value = '';
+                document.getElementById('telefono').value = '';
+                document.getElementById('ciudad').value = '';
+            })
+            .catch(err => {
+                document.getElementById('mensaje').innerText = "Error: Enciende el puente Python primero.";
+            });
+        }
+    </script>
+
+</body>
+</html>
